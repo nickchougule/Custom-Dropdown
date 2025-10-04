@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .dropdown {
+            position: relative;
+            width: 220px;
+            margin: 50px auto;
+        }
+
+        .dropdown-selected {
+            padding: 10px 15px;
+            border: 2px solid black;
+            border-radius: 8px;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dropdown-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            border: 2px solid black;
+            border-radius: 8px;
+            margin-top: 5px;
+            display: none;
+            position: absolute;
+            width: 100%;
+            background: white;
+            z-index: 10;
+        }
+
+        .dropdown-item {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f1f1f1;
+        }
+
+        .dropdown.open .dropdown-list {
+            display: block;
+        }
+
+        .dropdown-item.selected {
+            background-color: #e0e0ff;
+            font-weight: 600;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="dropdown">
+        <div class="dropdown-selected">Select an Item</div>
+        <ul class="dropdown-list">
+            <li class="dropdown-item">First Item</li>
+            <li class="dropdown-item">Second Item</li>
+            <li class="dropdown-item">Third Item</li>
+            <li class="dropdown-item">Fourth Item</li>
+            <li class="dropdown-item">Fifth Item</li>
+        </ul>
+    </div>
+
+
+</body>
+
+<script>
+    const dropdown=document.querySelector(".dropdown")
+    const selected=document.querySelector(".dropdown-selected")
+    const items=document.querySelectorAll(".dropdown-item")
+
+    selected.addEventListener("click",()=>{
+        dropdown.classList.toggle("open")
+    })
+
+    items.forEach(item => {
+        item.addEventListener("click",()=>{
+            items.forEach(i => {
+                i.classList.remove("selected")
+
+                item.classList.add("selected")
+
+                selected.textContent=item.textContent;
+
+                dropdown.classList.remove("open")
+                
+            });
+        })
+
+        
+        
+    });
+
+    document.addEventListener("click",(e)=>{
+
+            if(!dropdown.contains(e.target)){
+                dropdown.classList.remove('open')
+            }
+        })
+</script>
+
+</html>
